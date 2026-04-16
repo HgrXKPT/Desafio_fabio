@@ -1,11 +1,30 @@
 {
   "version": 3,
   "targets": {
-    "net10.0": {}
+    "net10.0": {
+      "Desafio.SharedKernel/1.0.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v10.0",
+        "compile": {
+          "bin/placeholder/Desafio.SharedKernel.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/Desafio.SharedKernel.dll": {}
+        }
+      }
+    }
   },
-  "libraries": {},
+  "libraries": {
+    "Desafio.SharedKernel/1.0.0": {
+      "type": "project",
+      "path": "../Desafio.SharedKernel/Desafio.SharedKernel.csproj",
+      "msbuildProject": "../Desafio.SharedKernel/Desafio.SharedKernel.csproj"
+    }
+  },
   "projectFileDependencyGroups": {
-    "net10.0": []
+    "net10.0": [
+      "Desafio.SharedKernel >= 1.0.0"
+    ]
   },
   "packageFolders": {
     "C:\\Users\\higor\\.nuget\\packages\\": {}
@@ -13,11 +32,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\higor\\Documents\\Desafio fábio\\Desafio_fabio\\Desafio.Domain\\Desafio.Domain.csproj",
+      "projectUniqueName": "c:\\Users\\higor\\Documents\\Desafio fábio\\Desafio_fabio\\Desafio.Domain\\Desafio.Domain.csproj",
       "projectName": "Desafio.Domain",
-      "projectPath": "C:\\Users\\higor\\Documents\\Desafio fábio\\Desafio_fabio\\Desafio.Domain\\Desafio.Domain.csproj",
+      "projectPath": "c:\\Users\\higor\\Documents\\Desafio fábio\\Desafio_fabio\\Desafio.Domain\\Desafio.Domain.csproj",
       "packagesPath": "C:\\Users\\higor\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\higor\\Documents\\Desafio fábio\\Desafio_fabio\\Desafio.Domain\\obj\\",
+      "outputPath": "c:\\Users\\higor\\Documents\\Desafio fábio\\Desafio_fabio\\Desafio.Domain\\obj\\",
       "projectStyle": "PackageReference",
       "configFilePaths": [
         "C:\\Users\\higor\\AppData\\Roaming\\NuGet\\NuGet.Config"
@@ -31,7 +50,11 @@
       "frameworks": {
         "net10.0": {
           "targetAlias": "net10.0",
-          "projectReferences": {}
+          "projectReferences": {
+            "c:\\Users\\higor\\Documents\\Desafio fábio\\Desafio_fabio\\Desafio.SharedKernel\\Desafio.SharedKernel.csproj": {
+              "projectPath": "c:\\Users\\higor\\Documents\\Desafio fábio\\Desafio_fabio\\Desafio.SharedKernel\\Desafio.SharedKernel.csproj"
+            }
+          }
         }
       },
       "warningProperties": {

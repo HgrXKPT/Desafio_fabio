@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\higor\\Documents\\Desafio fábio\\Desafio_fabio\\Desafio.SharedKernel\\Desafio.SharedKernel.csproj": {}
+    "c:\\Users\\higor\\Documents\\Desafio fábio\\Desafio_fabio\\Desafio.SharedKernel\\Desafio.SharedKernel.csproj": {}
   },
   "projects": {
-    "C:\\Users\\higor\\Documents\\Desafio fábio\\Desafio_fabio\\Desafio.SharedKernel\\Desafio.SharedKernel.csproj": {
+    "c:\\Users\\higor\\Documents\\Desafio fábio\\Desafio_fabio\\Desafio.SharedKernel\\Desafio.SharedKernel.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\higor\\Documents\\Desafio fábio\\Desafio_fabio\\Desafio.SharedKernel\\Desafio.SharedKernel.csproj",
+        "projectUniqueName": "c:\\Users\\higor\\Documents\\Desafio fábio\\Desafio_fabio\\Desafio.SharedKernel\\Desafio.SharedKernel.csproj",
         "projectName": "Desafio.SharedKernel",
-        "projectPath": "C:\\Users\\higor\\Documents\\Desafio fábio\\Desafio_fabio\\Desafio.SharedKernel\\Desafio.SharedKernel.csproj",
+        "projectPath": "c:\\Users\\higor\\Documents\\Desafio fábio\\Desafio_fabio\\Desafio.SharedKernel\\Desafio.SharedKernel.csproj",
         "packagesPath": "C:\\Users\\higor\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\higor\\Documents\\Desafio fábio\\Desafio_fabio\\Desafio.SharedKernel\\obj\\",
+        "outputPath": "c:\\Users\\higor\\Documents\\Desafio fábio\\Desafio_fabio\\Desafio.SharedKernel\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\higor\\AppData\\Roaming\\NuGet\\NuGet.Config"
