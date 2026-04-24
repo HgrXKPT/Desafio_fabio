@@ -1,11 +1,11 @@
 namespace Desafio.SharedKernel.Interfaces;
 
-public interface IBaseRepository<TEntity> where TEntity : class
+public interface IBaseRepository<TDomain, TModel> where TModel : class
 {
-    Task<TEntity> CreateAsync(TEntity entity, CancellationToken cancellationToken);
-    Task<TEntity> UpdateAsync(TEntity entity, CancellationToken cancellationToken);
+    Task<TDomain> CreateAsync(TDomain entity, CancellationToken cancellationToken);
+    Task<TDomain> UpdateAsync(TDomain entity, CancellationToken cancellationToken);
     Task DeleteAsync(Guid id, CancellationToken cancellationToken);
-    Task<IEnumerable<TEntity>> GetAllAsync();
+    Task<IEnumerable<TDomain>> GetAllAsync();
 
 
 }

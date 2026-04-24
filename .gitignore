@@ -1,0 +1,140 @@
+# ======================
+# .NET Build Artifacts
+# ======================
+# Artifacts de compilacao do .NET
+obj/**
+bin/**
+**/*.rsc
+*.user
+*.userprefs
+*.suo
+*.sln.autoresolve
+
+# Assembly information generated files (ignora assemblys)
+*.AssemblyInfo.cs
+*.csproj.AssemblyReference.cache
+*.csproj.GlobalUsings.g.cs
+*.csproj.Generator.g.cs
+
+# Output build caches
+**/*.cache
+*.csproj.nuget.g.targets
+*.csproj.nuget.g.props
+
+# Generated files
+**/*.GeneratedMSBuildEditorConfig.editorconfig
+**/*.GlobalUsings.g.cs
+**/*.AssemblyInfo.cs
+**/*.AssemblyInfoInputs.cs
+
+# ======================
+# Compiled & Compiled Artifacts
+# ======================
+# Executables
+**/*.exe
+**/*.dll
+**/*.pdb
+**/*.dll.bk
+
+# ======================
+# NuGet Packages
+# ======================
+# NuGet packages
+**/*.nupkg
+**/*.snupkg
+**/*.symbols.nupkg
+
+# NuGet cache
+**.nuget/**
+nuget/**
+*.*.cache
+**/project.assets.json
+**/project.lock.json
+**/*.nuget.props
+**/*.nuget.targets
+
+# ======================
+# IDE
+# ======================
+.vs/
+.idea/
+*.sln.DotSettings
+*.slnb
+*.suo
+*.user
+*.workspace
+*.sln.load
+
+# Visual Studio cache
+.vs/**
+.vscode/**
+
+# ======================
+# Debug & Testing
+# ======================
+# Test results
+**/TestResults/**
+**/*.coverage
+**/*.coverage.xml
+**/*.coverage.info
+**/*.coverage.html
+**/*.coverage.json
+**/*.coverage.xml
+
+# Debug symbols
+**/Debug/**
+**/Release/**
+
+# Unit testing artifacts
+[!_]**/_/**
+
+# ======================
+# Environment & Secrets
+# ======================
+# Environment variables
+.env
+.env.local
+.env.*.local
+.secrets
+.secret
+appsettings*.user.json
+appsettings*.local.json
+
+# .vs/
+.vs/**
+.idea/**
+*.user
+
+# ======================
+# Package Restore
+# ======================
+*.packages
+package-recovery.log
+packages/**
+
+# ======================
+# Docker (opcional)
+# ======================
+# Docker
+docker-compose.override.json
+*.log
+
+# ======================
+# OS & Shell
+# ======================
+.DS_Store
+Thumbs.db
+Desktop.ini
+# Windows image
+*.cab
+*.tmp
+*.tmp*
+*~
+**/obj/**
+**/bin/**
+
+# ======================
+# Lock files
+# ======================
+*.lock
+package-lock.json

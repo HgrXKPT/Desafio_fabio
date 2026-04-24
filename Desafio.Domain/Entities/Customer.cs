@@ -28,7 +28,7 @@ public sealed class Customer : BaseEntity
 
     #region Methods
 
-    public Customer NewCustomer(string name, string email, DateTime birthDate, string cpf)
+    public static Customer NewCustomer(string name, string email, DateTime birthDate, string cpf)
     {
         NameValidate(name);
         EmailValidate(email);
@@ -42,7 +42,7 @@ public sealed class Customer : BaseEntity
 
     #region ValidateMethods
 
-    private void NameValidate(string name)
+    private static void NameValidate(string name)
     {
         if (string.IsNullOrWhiteSpace(name))
             throw new ArgumentNullException(nameof(name), "Name cannot be empty");
@@ -50,7 +50,7 @@ public sealed class Customer : BaseEntity
         if (name.Length >= 255)
             throw new ArgumentNullException(nameof(name), "Name cannot less than 255 characters");
     }
-    private void EmailValidate(string email)
+    private static void EmailValidate(string email)
     {
         if (string.IsNullOrWhiteSpace(email))
             throw new ArgumentNullException("Email cannot be empty");
@@ -61,7 +61,7 @@ public sealed class Customer : BaseEntity
             throw new ArgumentException(nameof(email), "Invalid e-mail format");
     }
 
-    private void BirthDateValidate(DateTime birthDate)
+    private static void BirthDateValidate(DateTime birthDate)
     {
         if (birthDate > DateTime.Now)
             throw new ArgumentOutOfRangeException(nameof(birthDate), "Birth date cannot be in the future.");
@@ -71,7 +71,7 @@ public sealed class Customer : BaseEntity
             throw new ArgumentException(nameof(birthDate), "Customer must be at least 18 years old");
     }
 
-    private void CpfValidate(string cpf)
+    private static void CpfValidate(string cpf)
     {
         if (string.IsNullOrWhiteSpace(cpf))
             throw new ArgumentNullException(nameof(cpf), "Cpf cannot be empty");

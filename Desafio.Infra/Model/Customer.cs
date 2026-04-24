@@ -35,4 +35,9 @@ public sealed class Customer : BaseEntity
         Cpf = cpf;
 
     }
+
+    public static Customer NewCustomer(string name, string email, DateTime birthDate, string cpf)
+    {
+        return new Customer(name, email, birthDate, cpf);
+    }
 }

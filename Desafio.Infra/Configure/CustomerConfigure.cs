@@ -1,8 +1,10 @@
-using Desafio.Domain.Entities;
+
+using Desafio.Infra.Model;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
-namespace Domain.Infra.Configure;
+namespace Desafio.Infra.Configure;
+
 
 public class CustomerConfigure : IEntityTypeConfiguration<Customer>
 {

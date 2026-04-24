@@ -4,9 +4,11 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Desafio.Infra.Base;
 
-public abstract class BaseRepository<TEntity> : IBaseRepository<TEntity> where TEntity : class
+public abstract class BaseRepository<TDomain, TModel> : IBaseRepository<TDomain, TModel>
+where TDomain : class
+where TModel : class
 {
-    private readonly AppDbContext _context;
+    protected readonly AppDbContext _context;
 
     public BaseRepository(
         AppDbContext context
@@ -15,25 +17,29 @@ public abstract class BaseRepository<TEntity> : IBaseRepository<TEntity> where T
         _context = context;
     }
 
-    public async Task<TEntity> CreateAsync(
-        TEntity entity,
+    public async Task<TDomain> CreateAsync(
+        TDomain entity,
         CancellationToken cancellationToken
         )
     {
-
-        var entry = await _context.AddAsync(entity, cancellationToken);
+        //Anotacao de aprendizado
+        //Domain = "Dados de entrada de saida".
+        //Model = "Existencia apenas dentro do contexto do repositorio/banco"
+        var model = ToModel(entity);
+        var result = await _context.AddAsync(model, cancellationToken);
         await _context.SaveChangesAsync(cancellationToken);
-        return entry.Entity;
+        return ToDomain(result.Entity);
     }
 
-    public async Task<TEntity> UpdateAsync(
-        TEntity entity,
+    public async Task<TDomain> UpdateAsync(
+        TDomain entity,
         CancellationToken cancellationToken
     )
     {
-        var entry = _context.Update(entity);
+        var model = ToModel(entity);
+        var result = _context.Update(model);
         await _context.SaveChangesAsync(cancellationToken);
-        return entry.Entity;
+        return ToDomain(result.Entity); ;
     }
 
     public async Task DeleteAsync(
@@ -41,16 +47,21 @@ public abstract class BaseRepository<TEntity> : IBaseRepository<TEntity> where T
         CancellationToken cancellationToken
     )
     {
-        var entry = await _context.FindAsync<TEntity>(new object[] { id }, cancellationToken);
-        if (entry != null)
+
+        var result = await _context.FindAsync<TModel>(new object[] { id }, cancellationToken);
+        if (result != null)
         {
-            _context.Remove(entry);
+            _context.Remove(result);
             await _context.SaveChangesAsync();
         }
 
     }
-    public async Task<IEnumerable<TEntity>> GetAllAsync()
+    public async Task<IEnumerable<TDomain>> GetAllAsync()
     {
-        return await _context.Set<TEntity>().AsNoTracking().ToListAsync();
+        return await _context.Set<TDomain>().AsNoTracking().ToListAsync();
     }
+
+    protected abstract TModel ToModel(TDomain domain);
+    protected abstract TDomain ToDomain(TModel model);
+
 }
