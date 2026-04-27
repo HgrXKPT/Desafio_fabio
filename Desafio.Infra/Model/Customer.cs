@@ -4,7 +4,6 @@ using Desafio.Infra.Base;
 
 namespace Desafio.Infra.Model;
 
-
 [Table("Customers")]
 public sealed class Customer : BaseEntity
 {
@@ -17,11 +16,11 @@ public sealed class Customer : BaseEntity
     public string Email { get; set; } = string.Empty;
 
     [Required]
-    [Column("Birtdate")]
+    [Column("BirthDate")]
     public DateTime BirthDate { get; set; }
 
     [Required]
-    [RegularExpression(@"^[a-z0-9.]+@[a-z0-9]+\.[a-z]+\.([a-z]+)?$")]
+    [RegularExpression(@"^\d{11}$")]
     [Length(11, 11)]
     public string Cpf { get; set; } = string.Empty;
 
@@ -33,7 +32,6 @@ public sealed class Customer : BaseEntity
         Email = email;
         BirthDate = birthDate;
         Cpf = cpf;
-
     }
 
     public static Customer NewCustomer(string name, string email, DateTime birthDate, string cpf)

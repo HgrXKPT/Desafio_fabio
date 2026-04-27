@@ -6,11 +6,8 @@ namespace Desafio.Domain.Entities;
 public sealed class Customer : BaseEntity
 {
     public string Name { get; set; } = string.Empty;
-
     public string Email { get; set; } = string.Empty;
-
     public DateTime BirthDate { get; set; }
-
     public string Cpf { get; set; } = string.Empty;
 
     #region Constructs
@@ -22,7 +19,6 @@ public sealed class Customer : BaseEntity
         Email = email;
         BirthDate = birthDate;
         Cpf = cpf;
-
     }
     #endregion
 
@@ -34,7 +30,6 @@ public sealed class Customer : BaseEntity
         EmailValidate(email);
         BirthDateValidate(birthDate);
         CpfValidate(cpf);
-
         return new Customer(name, email, birthDate, cpf);
     }
 
@@ -46,44 +41,40 @@ public sealed class Customer : BaseEntity
     {
         if (string.IsNullOrWhiteSpace(name))
             throw new ArgumentNullException(nameof(name), "Name cannot be empty");
-
         if (name.Length >= 255)
-            throw new ArgumentNullException(nameof(name), "Name cannot less than 255 characters");
+            throw new ArgumentException("Name cannot be longer than 255 characters", nameof(name));
     }
+
     private static void EmailValidate(string email)
     {
         if (string.IsNullOrWhiteSpace(email))
-            throw new ArgumentNullException("Email cannot be empty");
+            throw new ArgumentNullException(nameof(email), "Email cannot be empty");
 
-        var regex = new Regex(@"^[a-z0-9.]+@[a-z0-9]+\.[a-z]+\.([a-z]+)?$");
-        bool isValid = regex.IsMatch(email);
-        if (!isValid)
-            throw new ArgumentException(nameof(email), "Invalid e-mail format");
+        var regex = new Regex(@"^[a-z0-9.]+@[a-z0-9]+\.[a-z]+\.?([a-z]+)?$");
+        if (!regex.IsMatch(email))
+            throw new ArgumentException("Invalid e-mail format", nameof(email));
     }
 
     private static void BirthDateValidate(DateTime birthDate)
     {
+        if (birthDate == DateTime.MinValue)
+            throw new ArgumentException("Birth date must be provided.", nameof(birthDate));
         if (birthDate > DateTime.Now)
             throw new ArgumentOutOfRangeException(nameof(birthDate), "Birth date cannot be in the future.");
-        if (birthDate == DateTime.MinValue)
-            throw new ArgumentException(nameof(birthDate), "Birth date must be provided.");
         if (birthDate > DateTime.Today.AddYears(-18))
-            throw new ArgumentException(nameof(birthDate), "Customer must be at least 18 years old");
+            throw new ArgumentException("Customer must be at least 18 years old", nameof(birthDate));
     }
 
     private static void CpfValidate(string cpf)
     {
         if (string.IsNullOrWhiteSpace(cpf))
             throw new ArgumentNullException(nameof(cpf), "Cpf cannot be empty");
-        if (cpf.Length > 11)
-            throw new ArgumentException(nameof(cpf), "Cpf must have 11 characters");
-        var regex = new Regex(@"/^\d{3}\.\d{3}\.\d{3}\-\d{2}$/");
-        bool isValid = regex.IsMatch(cpf);
-        if (!isValid)
-            throw new ArgumentException(nameof(isValid), "Invalid cpf format");
-
+        if (cpf.Length != 11)
+            throw new ArgumentException("Cpf must have exactly 11 digits", nameof(cpf));
+        var regex = new Regex(@"^\d{11}$");
+        if (!regex.IsMatch(cpf))
+            throw new ArgumentException("Invalid cpf format", nameof(cpf));
     }
+
     #endregion
-
-
 }

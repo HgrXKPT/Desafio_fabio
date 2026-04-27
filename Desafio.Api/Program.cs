@@ -2,12 +2,9 @@ using Desafio.IoC;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
-// Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi\
 builder.Services.AddInfra(builder.Configuration);
+builder.Services.AddApplication();
 builder.Services.AddOpenApi();
-
 
 var app = builder.Build();
 app.Run();
-

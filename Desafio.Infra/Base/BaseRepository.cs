@@ -58,7 +58,8 @@ where TModel : class
     }
     public async Task<IEnumerable<TDomain>> GetAllAsync()
     {
-        return await _context.Set<TDomain>().AsNoTracking().ToListAsync();
+        var models = await _context.Set<TModel>().AsNoTracking().ToListAsync();
+        return models.Select(m => ToDomain(m));
     }
 
     protected abstract TModel ToModel(TDomain domain);
