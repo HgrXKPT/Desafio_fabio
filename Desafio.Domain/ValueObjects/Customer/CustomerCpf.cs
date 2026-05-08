@@ -30,14 +30,18 @@ public class CustomerCpf
     private static void CpfValidate(string cpf)
     {
         if (string.IsNullOrWhiteSpace(cpf))
-            throw new ArgumentNullException(nameof(cpf), "Cpf cannot be empty");
-        if (cpf.Length > 11)
-            throw new ArgumentException(nameof(cpf), "Cpf must have 11 characters");
-        var regex = new Regex(@"^\d{3}\.\d{3}\.\d{3}\-\d{2}$");
-        bool isValid = regex.IsMatch(cpf);
-        if (!isValid)
-            throw new ArgumentException(nameof(cpf), "Invalid cpf format");
+            throw new ArgumentException("Cpf cannot be empty", nameof(cpf));
+        if (cpf.Length != 11)
+            throw new ArgumentException("Cpf must have exactly 11 digits", nameof(cpf));
+        if (!Regex.IsMatch(cpf, @"^\d{11}$"))
+            throw new ArgumentException("Cpf must contain only digits", nameof(cpf));
     }
+
+    #endregion
+
+    #region Implicit Operator
+
+    public static implicit operator string(CustomerCpf cpf) => cpf.Cpf;
 
     #endregion
 }

@@ -1,6 +1,7 @@
+using Desafio.Domain.Entities;
 using Microsoft.EntityFrameworkCore;
 
-namespace Desafio.Infra.Model;
+namespace Desafio.Infra.Data;
 
 public class AppDbContext : DbContext
 {
@@ -13,5 +14,4 @@ public class AppDbContext : DbContext
     {
         modelBuilder.ApplyConfigurationsFromAssembly(typeof(AppDbContext).Assembly);
     }
-
 }

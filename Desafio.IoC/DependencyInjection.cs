@@ -1,5 +1,5 @@
 using Desafio.Application.Customer.Query.GetAll;
-using Desafio.Infra.Model;
+using Desafio.Infra.Data;
 using Desafio.Infra.Repositories;
 using MediatR;
 using Microsoft.EntityFrameworkCore;

@@ -17,6 +17,6 @@ public sealed class GetAllCustomerQueryHandler
         GetAllCustomersQuery request,
         CancellationToken cancellationToken)
     {
-        return await _repository.GetAllAsync();
+        return await _repository.GetAllAsync(cancellationToken);
     }
 }
