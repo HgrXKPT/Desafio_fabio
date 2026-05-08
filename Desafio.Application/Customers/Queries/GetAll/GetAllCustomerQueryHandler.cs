@@ -1,8 +1,9 @@
-using Desafio.Infra.Repositories;
+using Desafio.Domain.Entities;
+using Desafio.Infra.Persistence.Repositories;
 using Desafio.SharedKernel.Result;
 using MediatR;
 
-namespace Desafio.Application.Customer.Query.GetAll;
+namespace Desafio.Application.Customers.Queries.GetAll;
 
 public sealed class GetAllCustomerQueryHandler
     : IRequestHandler<GetAllCustomersQuery, Result<IEnumerable<GetAllCustomerQueryResult>>>
@@ -27,7 +28,7 @@ public sealed class GetAllCustomerQueryHandler
 
     #region Build Methods
 
-    private IEnumerable<GetAllCustomerQueryResult> MapToResult(IEnumerable<Domain.Entities.Customer> customers)
+    private IEnumerable<GetAllCustomerQueryResult> MapToResult(IEnumerable<Customer> customers)
     {
         return customers.Select(c => new GetAllCustomerQueryResult(
             c.Id,

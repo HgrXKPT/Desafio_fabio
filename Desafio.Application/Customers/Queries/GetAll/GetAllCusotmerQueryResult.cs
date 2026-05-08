@@ -1,4 +1,4 @@
-namespace Desafio.Application.Customer.Query.GetAll;
+namespace Desafio.Application.Customers.Queries.GetAll;
 
 public sealed record GetAllCustomerQueryResult(
     Guid Id,

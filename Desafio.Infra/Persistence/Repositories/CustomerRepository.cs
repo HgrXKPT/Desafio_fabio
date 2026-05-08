@@ -1,8 +1,6 @@
 using Desafio.Domain.Entities;
-using Desafio.Infra.Base;
-using Desafio.Infra.Data;
 
-namespace Desafio.Infra.Repositories;
+namespace Desafio.Infra.Persistence.Repositories;
 
 public class CustomerRepository : BaseRepository<Customer>
 {

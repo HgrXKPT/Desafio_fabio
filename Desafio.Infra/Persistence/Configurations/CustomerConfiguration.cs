@@ -3,9 +3,9 @@ using Desafio.Domain.ValueObjects.Customer;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
-namespace Desafio.Infra.Configure;
+namespace Desafio.Infra.Persistence.Configurations;
 
-public class CustomerConfigure : IEntityTypeConfiguration<Customer>
+public class CustomerConfiguration : IEntityTypeConfiguration<Customer>
 {
     public void Configure(EntityTypeBuilder<Customer> builder)
     {

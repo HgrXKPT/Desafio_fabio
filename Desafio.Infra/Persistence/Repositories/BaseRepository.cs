@@ -1,8 +1,7 @@
-using Desafio.Infra.Data;
 using Desafio.SharedKernel.Interfaces;
 using Microsoft.EntityFrameworkCore;
 
-namespace Desafio.Infra.Base;
+namespace Desafio.Infra.Persistence.Repositories;
 
 public abstract class BaseRepository<TEntity> : IBaseRepository<TEntity>
     where TEntity : class

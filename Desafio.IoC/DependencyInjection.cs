@@ -1,6 +1,6 @@
-using Desafio.Application.Customer.Query.GetAll;
-using Desafio.Infra.Data;
-using Desafio.Infra.Repositories;
+using Desafio.Application.Customers.Queries.GetAll;
+using Desafio.Infra.Persistence;
+using Desafio.Infra.Persistence.Repositories;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;

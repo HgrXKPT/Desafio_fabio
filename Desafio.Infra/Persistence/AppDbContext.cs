@@ -1,7 +1,7 @@
 using Desafio.Domain.Entities;
 using Microsoft.EntityFrameworkCore;
 
-namespace Desafio.Infra.Data;
+namespace Desafio.Infra.Persistence;
 
 public class AppDbContext : DbContext
 {

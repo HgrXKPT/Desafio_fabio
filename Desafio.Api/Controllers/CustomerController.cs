@@ -1,4 +1,4 @@
-using Desafio.Application.Customer.Query.GetAll;
+using Desafio.Application.Customers.Queries.GetAll;
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
 
