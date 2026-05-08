@@ -1,4 +1,5 @@
 using Desafio.Application.Customers.Queries.GetAll;
+using Desafio.Domain.Contracts;
 using Desafio.Infra.Persistence;
 using Desafio.Infra.Persistence.Repositories;
 using MediatR;
@@ -15,7 +16,7 @@ public static class DependencyInjection
         services.AddDbContext<AppDbContext>(options =>
             options.UseSqlServer(configuration.GetConnectionString("DefaultConnection")));
 
-        services.AddScoped<CustomerRepository>();
+        services.AddScoped<ICustomerRepository, CustomerRepository>();
 
         return services;
     }

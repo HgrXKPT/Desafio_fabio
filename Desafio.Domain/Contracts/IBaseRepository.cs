@@ -1,4 +1,4 @@
-namespace Desafio.SharedKernel.Interfaces;
+namespace Desafio.Domain.Contracts;
 
 public interface IBaseRepository<TEntity> where TEntity : class
 {

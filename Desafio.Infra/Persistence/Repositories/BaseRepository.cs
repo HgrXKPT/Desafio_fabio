@@ -1,4 +1,4 @@
-using Desafio.SharedKernel.Interfaces;
+using Desafio.Domain.Contracts;
 using Microsoft.EntityFrameworkCore;
 
 namespace Desafio.Infra.Persistence.Repositories;

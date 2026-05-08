@@ -1,5 +1,5 @@
+using Desafio.Domain.Contracts;
 using Desafio.Domain.Entities;
-using Desafio.Infra.Persistence.Repositories;
 using Desafio.SharedKernel.Result;
 using MediatR;
 
@@ -8,9 +8,9 @@ namespace Desafio.Application.Customers.Queries.GetAll;
 public sealed class GetAllCustomerQueryHandler
     : IRequestHandler<GetAllCustomersQuery, Result<IEnumerable<GetAllCustomerQueryResult>>>
 {
-    private readonly CustomerRepository _repository;
+    private readonly ICustomerRepository _repository;
 
-    public GetAllCustomerQueryHandler(CustomerRepository repository)
+    public GetAllCustomerQueryHandler(ICustomerRepository repository)
     {
         _repository = repository;
     }
