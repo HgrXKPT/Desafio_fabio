@@ -1,3 +1,4 @@
+using Desafio.Application.Customer.Query.GetAll;
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
 
@@ -14,12 +15,13 @@ public class CustomerController : ControllerBase
         _mediator = mediator;
     }
 
-
     [HttpGet]
     public async Task<IActionResult> GetAll(CancellationToken ct)
     {
-        var customers = await _mediator.Send(new GetAllCustomersQuery(), ct);
-        return Ok(customers);  // CustomerResponse direto, sem ViewModel intermediário
-    }
+        var result = await _mediator.Send(new GetAllCustomersQuery(), ct);
 
+        return result.Match<IActionResult>(
+            success => Ok(success),
+            failure => BadRequest(failure));
+    }
 }

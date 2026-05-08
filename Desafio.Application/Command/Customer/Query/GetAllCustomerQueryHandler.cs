@@ -1,10 +1,11 @@
 using Desafio.Infra.Repositories;
+using Desafio.SharedKernel.Result;
 using MediatR;
 
 namespace Desafio.Application.Customer.Query.GetAll;
 
 public sealed class GetAllCustomerQueryHandler
-    : IRequestHandler<GetAllCustomersQuery, IEnumerable<Domain.Entities.Customer>>
+    : IRequestHandler<GetAllCustomersQuery, Result<IEnumerable<GetAllCustomerQueryResult>>>
 {
     private readonly CustomerRepository _repository;
 
@@ -13,10 +14,28 @@ public sealed class GetAllCustomerQueryHandler
         _repository = repository;
     }
 
-    public async Task<IEnumerable<Domain.Entities.Customer>> Handle(
+    public async Task<Result<IEnumerable<GetAllCustomerQueryResult>>> Handle(
         GetAllCustomersQuery request,
         CancellationToken cancellationToken)
     {
-        return await _repository.GetAllAsync(cancellationToken);
+        var customers = await _repository.GetAllAsync(cancellationToken);
+
+        var result = MapToResult(customers);
+
+        return Result<IEnumerable<GetAllCustomerQueryResult>>.Success(result);
     }
+
+    #region Build Methods
+
+    private IEnumerable<GetAllCustomerQueryResult> MapToResult(IEnumerable<Domain.Entities.Customer> customers)
+    {
+        return customers.Select(c => new GetAllCustomerQueryResult(
+            c.Id,
+            c.Name,
+            c.Email,
+            c.BirthDate,
+            c.Cpf));
+    }
+
+    #endregion
 }
