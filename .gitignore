@@ -138,3 +138,11 @@ Desktop.ini
 # ======================
 *.lock
 package-lock.json
+
+# ======================
+# Notas pessoais e config local
+# ======================
+.claude/
+Duvidas.md
+ToDo.md
+Desafio .net.txt
